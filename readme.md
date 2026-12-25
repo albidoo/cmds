@@ -1,13 +1,8 @@
-$removeNow = @(
-    "WebAdvisor by McAfee",
-    "ASUS Smart Display Control",
-    "ASUS Device Check",
-    "Copilot",
-    "NVIDIA GeForce Experience 3.26.0.160",
-    "NVIDIA FrameView SDK 1.3.8107.31782123"
-)
+# Safe Step 1B (keeps Word / Office / OneNote untouched)
+winget uninstall --name "Microsoft OneDrive" --exact --accept-source-agreements
+winget uninstall --name "AI Noise Cancelation Audio Software" --exact --accept-source-agreements
 
-foreach ($app in $removeNow) {
-    Write-Host "Uninstalling $app..." -ForegroundColor Cyan
-    winget uninstall --name "$app" --exact --accept-source-agreements
-}
+# Optional: Remove MyASUS (skip if you haven't checked BIOS/warranty yet)
+Get-AppxPackage -AllUsers -Name "B9ECED6F.ASUSPCAssistant" | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue
+Get-AppxPackage -Name "B9ECED6F.ASUSPCAssistant" | Remove-AppxPackage -ErrorAction SilentlyContinue
+Get-AppxProvisionedPackage -Online | Where-Object { $_.DisplayName -eq "B9ECED6F.ASUSPCAssistant" } | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Out-Null
