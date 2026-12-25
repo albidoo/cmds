@@ -1,2 +1,3 @@
-$targets = "ArmouryCrateControlInterface","LightingService","ASUSLinkNear","ASUSLinkRemote","ASUSSwitch","ASUSSoftwareManager","AsusCertService","DiagTrack","MapsBroker","Spooler"
-Get-Service -Name $targets -ErrorAction SilentlyContinue | Format-Table Name, Status, StartType -AutoSize
+Stop-Service -Name "ArmouryCrateControlInterface" -Force -ErrorAction SilentlyContinue
+Set-Service -Name "ArmouryCrateControlInterface" -StartupType Disabled
+Get-Service -Name "ArmouryCrateControlInterface" | Format-Table Name, Status, StartType -AutoSize
